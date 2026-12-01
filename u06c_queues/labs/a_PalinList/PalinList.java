@@ -18,7 +18,6 @@ public class PalinList {
             return false;
       return true;
    }
-   
    /* Once you've implemented isPalin using a stack and queue,
     * try to do so using just a stack. Then try using a deque.
     */

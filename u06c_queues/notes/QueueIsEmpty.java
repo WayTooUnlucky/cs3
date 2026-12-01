@@ -1,4 +1,4 @@
-//� A+ Computer Science
+//Â© A+ Computer Science
 // www.apluscompsci.com
 
 //queue isempty example
@@ -23,3 +23,4 @@ public class QueueIsEmpty
 		}
 	}
 }
+

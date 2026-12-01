@@ -25,3 +25,4 @@ public class ListPQueue<E> {
         return min;
     }
 }
+

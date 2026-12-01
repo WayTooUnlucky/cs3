@@ -1,4 +1,4 @@
-//� A+ Computer Science
+//Â© A+ Computer Science
 // www.apluscompsci.com
 
 //queue remove example
@@ -20,3 +20,4 @@ public class QueueRemove
 		out.println(queue);
 	}
 }
+
