@@ -11,59 +11,85 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    
    // No-arg constructor should use a default size of 16.
    public CappedIntQueue() {
-
+      this(16);
    }
    
    public CappedIntQueue(int size) {
-
+      myQueue = new Integer[size];
    }
    
    // Returns the number of elements, not the capacity.
    public int size() {
-      return 0;
+      return size;
    }
 
    public boolean offer(Integer item) { 
-      return false;
+      if(size == myQueue.length)
+         return false;
+      myQueue[size++] = item;
+      return true;
    }
 
    public Integer poll() {
-      return null;
+      if(size == 0)
+         return null;
+      Integer head = myQueue[0];
+      for(int i = 1; i < size; i++)
+         myQueue[i - 1] = myQueue[i];
+      size--;
+      return head;
    }
 
    public Integer peek() {
-      return null;
+      if(size == 0)
+         return null;
+      return myQueue[0];
    }
    
    // This should call offer() and throw an exception when offer returns false.
    public boolean add(Integer item) {
-      return false;
+      if(!offer(item))
+         throw new IllegalStateException();
+      return true;
    }
 
    // This should call poll() and throw an exception when offer returns null.
    public Integer remove() {
-      return null;
+      Integer poll = poll();
+      if(poll == null)
+         throw new NoSuchElementException();
+      return poll;
    }
 
    // This should call peek() and throw an exception when offer returns null.
    public Integer element() {
-      return null;
+      if(peek() == null)
+         throw new NoSuchElementException();
+      return peek();
    }
 
    public boolean isEmpty() {
-      return false;
+      return size == 0;
    }
    
    // Loop thru array and store null everywhere.
    public void clear() {
+      Arrays.fill(myQueue, null);
+      size = 0;
    } 
    
    public String toString() {
-      return Arrays.toString(myQueue);
+      String output = "[";
+      for(int i = 0; i < size; i++) {
+         output += myQueue[i];
+         if(i < size - 1)
+            output += ", ";
+      }
+      return output + "]";
    }
 
    public Iterator<Integer> iterator() {
-      return null;
+      return new IntQueueIterator();
    }
     
    class IntQueueIterator implements Iterator<Integer> {
@@ -74,12 +100,14 @@ public class CappedIntQueue extends AbstractCollection<Integer> implements Queue
    
       @Override
       public boolean hasNext() {
-         return false;
+         return currentIndex < size;
       }
    
       @Override
       public Integer next() {
-         return null;
+         if(hasNext())
+            return myQueue[currentIndex++];
+         throw new NoSuchElementException();
       }
    
       @Override

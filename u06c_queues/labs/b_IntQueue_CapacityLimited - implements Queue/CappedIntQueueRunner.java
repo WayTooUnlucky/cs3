@@ -4,7 +4,7 @@ import static java.lang.System.*;
 
 public class CappedIntQueueRunner
 {
-   public static void main( String[] args )
+   public static void main1( String[] args )
    {
       out.println("Testing normal functionality:");
       CappedIntQueue test = new CappedIntQueue();
@@ -27,7 +27,7 @@ public class CappedIntQueueRunner
       out.println("The queue:  " + test);
    }
    
-   public static void main2(String[] args) {
+   public static void main(String[] args) {
       out.println("Testing behavior in exceptional circumstances: ");
       CappedIntQueue test = new CappedIntQueue(3);
       test.add(5);
