@@ -12,7 +12,7 @@ public class CircularQueueTester
 		queue.enqueue("Orange");
       // The following line SHOULD throw a FullQueueException if the queue is full as intended.
       // Comment it out once you've verified that it behaves as expected.
-		queue.enqueue("Black");
+		// queue.enqueue("Black");
 		
 		out.println("\n\nTesting the \"toString()\" method:");
 		out.println(queue);
@@ -55,7 +55,7 @@ public class CircularQueueTester
 		out.println("\nremove from an empty queue");
       // The following line SHOULD throw a NoSuchElementException if the queue is empty as intended.
       // Comment it out once you've verified that it behaves as expected.
-		queue.dequeue();
+		// queue.dequeue();
 
 		out.println("Adding 'Fuschia' to the queue.");      
       queue.enqueue("Fuschia");
