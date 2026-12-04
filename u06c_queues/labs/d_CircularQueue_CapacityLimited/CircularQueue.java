@@ -31,8 +31,7 @@ public class CircularQueue<T> implements Queue<T>
          tail = head;
       }
       else {
-         tail++;
-         tail %= ray.length;
+         tail = (tail + 1) % ray.length;
          ray[tail] = item;
       }
    }
@@ -43,8 +42,7 @@ public class CircularQueue<T> implements Queue<T>
       if(size() == 1)
          tail = -1;
       T obj = ray[head];
-      head++;
-      head %= ray.length;
+      head = (head + 1) % ray.length;
       return obj;
    }
    
