@@ -1,5 +1,5 @@
-import cardgame.Card;
-import cardgame.Deck;
+// import cardgame.Card;
+// import cardgame.Deck;
 import java.util.Queue;
 import java.util.LinkedList;
 
@@ -16,6 +16,7 @@ both cards just played to the bottom of his/her pile in either order. The round 
 
 ///import java.util.Queue;
 import java.util.LinkedList;
+import static java.lang.System.*;
 
 public class CardGame
 {
@@ -23,6 +24,8 @@ public class CardGame
    //                and added to destination in the same order
    public void appendQueue(Queue<Card> destination, Queue<Card> source) {
       /* Write the code for part (a) here */
+      while(!source.isEmpty())
+         destination.offer(source.poll());
    }
    
    // precondition:  pile1.length() > 0; pile2.length() > 0
@@ -30,8 +33,40 @@ public class CardGame
    //                rules of the game   
    public void oneRound(Queue<Card> pile1, Queue<Card> pile2) {
       /* Write the code for part (b) here */
+      Queue<Card> pileDiscard = new LinkedList<>();
+      
+      if(pile1.isEmpty()) {
+         appendQueue(pile2, pileDiscard);
+         return;
+      }
+      else if(pile2.isEmpty()) {
+         appendQueue(pile1, pileDiscard);
+         return;
+      }
+      
+      Card card1 = pile1.peek();
+      Card card2 = pile2.peek();
+      
+      if(card1.equals(card2)) {
+         out.println("equal");
+         pileDiscard.offer(pile1.poll());
+         pileDiscard.offer(pile2.poll());
+         oneRound(pile1, pile2);
+      }
+      else {
+         if(card1.compareTo(card2) > 0) {
+            appendQueue(pile1, pileDiscard);
+            pile1.offer(pile1.poll());
+            pile1.offer(pile2.poll());
+         }
+         else {
+            appendQueue(pile2, pileDiscard);
+            pile2.offer(pile2.poll());
+            pile2.offer(pile1.poll());
+         }
+      }
+      
    }
-
    /**************** Other Fields and Methods ****************/
 	
 	public static void main (String[] args) {
