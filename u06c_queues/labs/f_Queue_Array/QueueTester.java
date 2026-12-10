@@ -4,7 +4,7 @@ import queue.ArrayQueue;
 public class QueueTester
 {
 	public static void main(String args[]) {
-		Queue<String> queue = new Queue<String>(5);
+		Queue<String> queue = new ArrayQueue<String>(5);
 		System.out.println("Adding 'Red', 'Green', 'Blue', 'Purple', and 'Orange' to the queue.");
 		queue.enqueue("Red");
 		queue.enqueue("Green");
